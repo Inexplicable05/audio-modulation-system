@@ -1,0 +1,53 @@
+# Audio Modulation Configuration
+# Professional 256-FSK Data-over-Audio System
+
+# Signal Parameters
+signal:
+  sample_rate: 44100          # Hz - CD quality
+  base_frequency: 1000        # Hz - Starting frequency for byte 0
+  frequency_step: 30          # Hz - Spacing between tones (256 tones needed)
+  symbol_duration: 0.060      # seconds - Duration of each tone (60ms)
+  
+# Preamble/Sync
+preamble:
+  duration: 0.5               # seconds - Sync tone duration
+  frequency: 440              # Hz - A4 note for easy recognition
+  repetitions: 3              # Number of sync bursts
+
+# Framing
+framing:
+  frame_size: 256             # bytes per frame
+  enable_crc: true            # Add CRC32 to each frame
+  
+# Audio Quality
+quality:
+  window_type: "hann"         # FFT window: hann, hamming, blackman
+  overlap_factor: 0.25        # Symbol overlap for smoother transitions
+  
+# Live Decode Settings
+live_decode:
+  chunk_duration: 0.1         # seconds - Audio buffer size
+  noise_threshold: 0.01       # Minimum signal strength to process
+  # No timeout - decoder waits INDEFINITELY for audio signal!
+  # It will only stop when:
+  # 1. End-of-message marker detected (0xFF)
+  # 2. User presses Ctrl+C
+  # This ensures the decoder waits patiently for you to play the audio
+  
+# File Settings
+files:
+  default_output_dir: "output"
+  compression: true           # Gzip text before encoding
+  add_metadata: true          # Include filename, timestamp in header
+  
+# Logging
+logging:
+  level: "DEBUG"               # DEBUG, INFO, WARNING, ERROR
+  save_to_file: true
+  log_dir: "logs"
+  
+# Visualization
+visualization:
+  show_spectrogram: false     # Show during encode/decode
+  show_live_fft: true         # Show FFT during live decode
+  plot_width: 80              # Terminal plot width (chars)

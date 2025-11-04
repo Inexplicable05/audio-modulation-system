@@ -1,0 +1,32 @@
+# Audio Modulation Requirements
+# Professional 256-FSK Data-over-Audio System
+
+# Core audio processing
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Error correction (Professional-grade)
+pyldpc>=0.7.9               # LDPC codes for robust error correction
+
+# Audio I/O
+sounddevice>=0.4.6          # Live recording from microphone
+soundfile>=0.12.1           # WAV file reading/writing
+
+# CLI & UI
+tqdm>=4.65.0                # Progress bars
+colorama>=0.4.6             # Colored terminal output
+pyperclip>=1.8.2            # Clipboard support for copy button
+
+# Configuration
+PyYAML>=6.0
+
+# Visualization
+matplotlib>=3.7.0           # Spectrograms and plots
+plotille>=5.0.0             # Terminal-based plots
+
+# Utilities
+python-dateutil>=2.8.2
+
+# Testing
+pytest>=7.3.0
+pytest-cov>=4.1.0
